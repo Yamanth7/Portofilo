@@ -1,0 +1,477 @@
+ <!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Koti Yamanth — Portfolio</title>
+  <meta name="description" content="Full Stack Developer | Python, MERN, and ML Enthusiast" />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --accent: #60a5fa;
+      --accent2: #34d399;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      line-height: 1.55;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(96, 165, 250, .15), transparent 60%), var(--bg);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, .65);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+    }
+
+    .nav h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: .4px
+    }
+
+    .nav .links a {
+      margin-left: 16px;
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 18px 64px
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 28px;
+      align-items: center;
+      padding: 32px 0 10px
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(52, 211, 153, .15);
+      color: var(--accent2);
+      border: 1px solid rgba(52, 211, 153, .25);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .title {
+      font-size: 40px;
+      margin: 10px 0 12px
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 18px
+    }
+
+    .cta a {
+      display: inline-block;
+      margin-right: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border)
+    }
+
+    .btn {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #051016;
+      border: none;
+      font-weight: 600
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, .35);
+      justify-self: end;
+      background: #0b1220;
+    }
+
+    section {
+      margin-top: 42px
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px
+    }
+
+    .cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+
+    .cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .card {
+      background: linear-gradient(180deg, #0b1220, #0a1020);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      transition: transform .12s ease, border-color .12s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #24324a
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .chip {
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    footer {
+      margin-top: 44px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    /* ---------------- SKILLS SECTION ---------------- */
+    #skills {
+      text-align: center;
+      padding: 80px 10%;
+    }
+
+    .skills-heading {
+      font-size: 42px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .skills-subtext {
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 50px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .skill-box {
+      background: linear-gradient(180deg, #0f172a, #0a1020);
+      border: 1px solid rgba(96,165,250,0.2);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(96,165,250,0.15), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .skill-box:hover::before {
+      opacity: 1;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(96,165,250,0.3);
+    }
+
+    .icon {
+      font-size: 34px;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      color: white;
+      box-shadow: 0 0 15px rgba(96,165,250,0.4);
+      animation: glowPulse 2s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from { box-shadow: 0 0 10px rgba(96,165,250,0.3); }
+      to { box-shadow: 0 0 25px rgba(96,165,250,0.6); }
+    }
+
+    .skill-box h3 {
+      color: #e5e7eb;
+      font-size: 19px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .tags span {
+      background: rgba(96,165,250,0.12);
+      border: 1px solid rgba(96,165,250,0.25);
+      color: #e5e7eb;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      transition: all 0.3s ease;
+    }
+
+    .tags span:hover {
+      background: linear-gradient(90deg, #60a5fa, #34d399);
+      color: #051016;
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .avatar { justify-self: start; }
+      .cols-3, .cols-2 { grid-template-columns: 1fr; }
+    }
+    
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav">
+      <h1>Koti Yamanth</h1>
+      <div class="links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">OPEN TO INTERNSHIPS</span>
+        <h2 class="title">Koti Yamanth</h2>
+        <p class="subtitle">Full Stack Developer | Python, MERN, and Machine Learning Enthusiast</p>
+        <div class="row cta">
+          <a class="btn" href="Koti_Yamanth_Resume_2025_OnePage.pdf" target="_blank">Download Resume</a>
+          <a href="https://github.com/kotiyamanth" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/koti-yamanth/" target="_blank">LinkedIn</a>
+          <a href="mailto:kotiyamanth7@gmail.com">Email</a>
+        </div>
+      </div>
+      <img class="avatar" src="port.jpg" alt="Koti Yamanth" />
+    </section>
+
+    <section id="projects">
+      <h2>Highlighted Projects</h2>
+      <p class="muted">Practical, real-world projects showcasing full-stack and ML integration.</p>
+      <div id="projectsGrid" class="grid cols-3"></div>
+    </section>
+
+    <!-- ✨ SKILLS SECTION -->
+    <section id="skills">
+      <h2 class="skills-heading">Skills & Tech Stack</h2>
+      <p class="skills-subtext">The tools I use to bring ideas to life</p>
+
+      <div class="skills-grid">
+        <div class="skill-box"><div class="icon"><i class="fa-solid fa-code"></i></div><h3>Languages</h3><div class="tags"><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>Dart</span></div></div>
+        <div class="skill-box"><div class="icon"><i class="fa-solid fa-brain"></i></div><h3>ML / AI Frameworks</h3><div class="tags"><span>TensorFlow</span><span>PyTorch</span><span>Scikit-learn</span><span>Keras</span><span>OpenCV</span></div></div>
+        <div class="skill-box"><div class="icon"><i class="fa-solid fa-chart-simple"></i></div><h3>Data Science</h3><div class="tags"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Plotly</span></div></div>
+        <div class="skill-box"><div class="icon"><i class="fa-solid fa-database"></i></div><h3>Databases</h3><div class="tags"><span>PostgreSQL</span><span>MongoDB</span><span>MySQL</span><span>Redis</span></div></div>
+        <div class="skill-box"><div class="icon"><i class="fa-solid fa-mobile-screen"></i></div><h3>Mobile Dev</h3><div class="tags"><span>Flutter</span><span>Firebase</span><span>REST APIs</span></div></div>
+        <div class="skill-box"><div class="icon"><i class="fa-solid fa-globe"></i></div><h3>Web Tech</h3><div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>Tailwind CSS</span></div></div>
+        <div class="skill-box"><div class="icon"><i class="fa-solid fa-gears"></i></div><h3>ML Ops</h3><div class="tags"><span>Docker</span><span>MLflow</span><span>AWS</span><span>Git</span></div></div>
+        <div class="skill-box"><div class="icon"><i class="fa-solid fa-code-branch"></i></div><h3>Version Control</h3><div class="tags"><span>Git</span><span>GitHub</span><span>GitLab</span></div></div>
+      </div>
+    </section>
+
+     <section id="education" class="timeline-section">
+  <h2>Education</h2>
+  <p class="muted">My academic journey through innovation and learning</p>
+
+  <div class="timeline">
+    <div class="timeline-item left">
+      <div class="timeline-content card">
+        <p class="timeline-date">2024 – 2027</p>
+        <h3>B.Tech — Computer Science & Engineering</h3>
+        <p>Prasad V Potluri Institute of Technology, Vijayawada</p>
+        <ul>
+           
+          <li>Focused on AI, Web Development, and Full Stack Technologies</li>
+          <li>CGPA: 8.2</li>
+        </ul>
+      </div>
+      <div class="timeline-icon">🎓</div>
+    </div>
+
+    <div class="timeline-item right">
+      <div class="timeline-content card">
+        <p class="timeline-date">2021 – 2024</p>
+        <h3>Diploma — Computer Engineering</h3>
+        <p>A.A.N.M V.V.R.S.R Gudlavalleru Polytechnic, Gudlavalleru</p>
+        <ul>
+          <li>Specialized in Computer Engineering</li>
+           <li>CGPA: 8.0</li>
+        </ul>
+      </div>
+      <div class="timeline-item right">
+      <div class="timeline-content card">
+        <p class="timeline-date">2019 – 2020</p>
+        <h3>Secondary Education</h3>
+        <p>Roots School of Essentials and Faculaties,Tanuku</p>
+        <ul>
+          <li>Completed Secondary Education with a focus on Science and Mathematics</li>
+           <li>CGPA: 8.0</li>
+        </ul>
+      </div>
+      <div class="timeline-icon">💻</div>
+    </div>
+  </div>
+</section>
+
+
+    <section id="achievements">
+      <h2>Achievements</h2>
+      <ul class="muted">
+        <li>Google AI & Machine Learning — Certified by Google (Jul 2025)</li>
+        <li>AWS AI & Machine Learning — Amazon Web Services (Mar 2025)</li>
+        <li>Python Full Stack Developer Intern — My Access Pvt. Ltd (May–Jul 2024)</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="muted">📧 <a href="mailto:kotiyamanth7@gmail.com">kotiyamanth7@gmail.com</a> • 📱 +91 99481 25959 • 🌍 India</p>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Koti Yamanth. Built with ❤️ using HTML, CSS & JavaScript.
+    </footer>
+  </main>
+
+  <script>
+    const PROJECTS = [
+      {
+        title: "Spam Email Detection System",
+        about: "Developed a real-time spam detection web app using Python (Flask/Django) and NLP, integrating a Naive Bayes model for classification.",
+        tech: ["Python", "Flask", "NLP", "Naive Bayes"],
+        github: "https://github.com/kotiyamanth/spam-detector",
+        demo: null
+      },
+      {
+        title: "BMI Calculator",
+        about: "Built a web app using Python and Flask to calculate BMI and classify user health categories based on WHO standards.",
+        tech: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
+        github: "https://github.com/kotiyamanth/bmi-calculator",
+        demo: null
+      },
+      {
+        title: "E-Commerce Website (MERN Stack)",
+        about: "Developed an e-commerce site using React.js, Node.js, and MongoDB with authentication and Stripe payment integration.",
+        tech: ["React.js", "Node.js", "MongoDB", "Stripe"],
+        github: "https://github.com/kotiyamanth/ecommerce-mern",
+        demo: null
+      }
+    ];
+
+    document.getElementById("projectsGrid").innerHTML = PROJECTS.map(p => `
+      <article class="card">
+        <h3 class="proj-title">${p.title}</h3>
+        <p class="muted">${p.about}</p>
+        <div class="row" style="margin:8px 0 10px">
+          ${(p.tech || []).map(t => `<span class="chip">${t}</span>`).join("")}
+        </div>
+        <p class="proj-links">
+          <a href="${p.github}" target="_blank">GitHub ↗</a>
+          ${p.demo ? `<a href="${p.demo}" target="_blank">Live Demo ↗</a>` : ""}
+        </p>
+      </article>
+    `).join("");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
